@@ -11,8 +11,8 @@ button:active{transform:translateY(3px)}button:disabled{filter:grayscale(1);opac
 .gold,.red{width:82%;background:linear-gradient(#ffe135,#ffc800);box-shadow:0 5px #4a1722,inset 0 -6px #f3940a,inset 0 3px #fff586;font-size:clamp(20px,6cqw,30px);min-height:clamp(50px,8svh,72px)}
 .red{background:#d81e29;color:white;box-shadow:0 4px #401324,inset 0 -5px #980d25;font-size:5cqw}
 .home{justify-content:flex-start;gap:0;background:#fff3d6 repeating-linear-gradient(45deg,#e8b95621 0 2px,transparent 2px 14px)}
-.cover{width:100%;height:0;flex:1;min-height:0;object-fit:cover;max-height:125cqw;object-position:center top;mask-image:linear-gradient(black 91%,transparent)}
-footer{flex:1;align-content:center;display:grid;justify-items:center;gap:14px;padding:0 0 20px;margin-top:-8px;z-index:1}
+.cover{width:100%;height:0;flex:1 1 auto;min-height:0;object-fit:cover;max-height:125cqw;object-position:center top;mask-image:linear-gradient(black 91%,transparent)}
+footer{flex:0 0 auto;margin-block:auto!important;align-content:center;display:grid;justify-items:center;gap:14px;padding:0 0 20px;margin-top:-8px;z-index:1}
 #sound{position:absolute;right:3%;top:2%;padding:0;width:44px;font-size:23px}
 dialog{color:inherit;width:min(90%,380px,60svh);padding:24px;overflow:auto}dialog::backdrop{background:#260c1bc2}h2,p{margin:0 0 15px}dialog button{margin:6px}input{width:100%;text-align:center;margin-bottom:10px}
 header,.stats{display:flex;align-items:center;justify-content:space-between;padding:7px 4% 4px;font-size:4.5cqw}
@@ -90,7 +90,7 @@ line(name,815,70);line(title,935,86,'#b91f28')
 line('Né '+skip+' lượt   •   Mẹ cứu '+used+' lần',1045,53)
 line('Còn '+(s[1]*1000).toLocaleString('vi-VN')+' đồng trong ví',1130,48)
 line('DÊ ƠI, CỨU TÔI!',1250,58,'#b91f28');c.ariaLabel=title;beep(880)}
-function save(){let a=document.createElement('a');a.href=root.querySelector('canvas').toDataURL();a.download='Tet-Dinh-Mui.png';a.click()}
+function save(){let a=document.createElement('a');a.href=root.querySelector('canvas').toDataURL();a.download='Tet-Dinh-Mui.png';document.body.append(a);a.click();a.remove();modal('<img alt="Chứng nhận Tết" style="width:100%;max-height:55svh;object-fit:contain" src="'+a.href+'"><p>Nếu ảnh chưa tải, hãy nhấn giữ hoặc nhấp chuột phải vào ảnh để lưu.</p><button onclick="box.close()">Đóng</button>')}
 home()
 </script></html>
 
